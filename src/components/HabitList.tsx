@@ -1,5 +1,5 @@
 
-import { eachDayOfInterval, endOfWeek, format, startOfWeek, type WeekOptions } from 'date-fns';
+import { eachDayOfInterval, endOfWeek, format, isFuture, startOfWeek, type WeekOptions } from 'date-fns';
 import { type Habit } from './../../models/habit';
 import { Button } from './Button';
 
@@ -26,11 +26,11 @@ function HabitItem({ habit }: { habit: Habit }) {
                 <span className="font-medium">{habit.name}</span>
                 <span className="text-sm text-amber-400">🔥 3</span>
             </div>
-            <Button>Delete</Button>
+            <Button variant="ghost-destructive" className="text-xs">Delete</Button>
         </div>
         <div className="flex gap-1.5">
             {visibleDates.map((date) =>
-                <Button key={date.toISOString()}>
+                <Button className='flex flex-col flex-1 items-center gap-0.5 rounded-lg text-xs' key={date.toISOString()} disabled={isFuture(date)}>
                     <span className='font-medium'>{format(date, 'EEE')}</span>
                     <span className='font-medium'>{format(date, 'd')}</span>
                 </Button>)}
