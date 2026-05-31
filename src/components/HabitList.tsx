@@ -2,17 +2,20 @@
 import { eachDayOfInterval, endOfWeek, format, isFuture, isSameDay, startOfWeek, type WeekOptions } from 'date-fns';
 import { type Habit } from './../../models/habit';
 import { Button } from './Button';
+import { useHabits } from '../context/useHabits';
 
-function HabitList({ habits, deleteHabit, toggleHabit }: { habits: Habit[], deleteHabit: (id: string) => void, toggleHabit: (id: string, date: Date) => void }) {
+function HabitList() {
+    const { habits } = useHabits();
     if (habits.length === 0) {
         return <p className='text-center text-zinc-500 py-12'>No habits yet. Add one above to get started!</p>
     }
     return <div className="flex flex-col gap-3">{
-        habits.map((habit) => (<HabitItem key={habit.id} habit={habit} deleteHabit={deleteHabit} toggleHabit={toggleHabit} />))
+        habits.map((habit) => (<HabitItem key={habit.id} habit={habit} />))
     }</div>
 }
 
-function HabitItem({ habit, deleteHabit, toggleHabit }: { habit: Habit, deleteHabit: (id: string) => void, toggleHabit: (id: string, date: Date) => void }) {
+function HabitItem({ habit }: { habit: Habit }) {
+    const { deleteHabit, toggleHabit } = useHabits();
     const today = new Date();
     const weekOption: WeekOptions = { weekStartsOn: 1 };
     const visibleDates = eachDayOfInterval({
