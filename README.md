@@ -1,75 +1,34 @@
-# React + TypeScript + Vite
+# React Habit Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, fully functional Habit Tracker application built while learning core React concepts and Tailwind CSS. This project follows the tutorial **"Learn React With This One Project"** by Web Dev Simplified.
 
-Currently, two official plugins are available:
+## 🚀 Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Component-Driven Architecture:** Built using clean, modular, and reusable React custom components.
+- **Dynamic Habit Tracking:** Add, view, and manage habits seamlessly.
+- **Context API State Management:** Utilizes React's Context API (`useContext`) for clean, global state distribution without prop drilling.
+- **Persistent Data / Syncing:** Built using React side-effects (`useEffect`) to keep the application data consistent.
+- **Custom React Hooks:** Extracted logic into custom hooks for cleaner components and better reusability.
+- **Tailwind CSS Styling:** Styled using Tailwind CSS for a modern, responsive user interface.
 
-## React Compiler
+## 🧠 React Concepts Learned & Implemented
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- **Thinking in Components:** Breaking down a UI design into a component hierarchy.
+- **Props & Advanced Props:** Passing data and functions between components efficiently.
+- **Rendering Arrays:** Mapping over lists dynamically using unique keys.
+- **`useState` Hook:** Handling component-level reactive state.
+- **`useContext` Hook:** Implementing global state management.
+- **`useEffect` Hook:** Managing side effects and synchronization.
+- **Rules of Hooks:** Ensuring hooks are called only at the top level and within React functions.
+- **Custom Hooks:** Creating specialized hooks to isolate complex logic.
+- **Conditional Rendering:** Displaying different UI states based on current application conditions.
 
-Note: This will impact Vite dev & build performances.
+## 🛠️ Tech Stack
 
-## Expanding the ESLint configuration
+- **Frontend:** React (Vite-powered environment)
+- **Styling:** Tailwind CSS
+- **Language:** JavaScript / TypeScript
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🤝 Acknowledgments
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- [Learn React With This One Project - Web Dev Simplified](https://youtu.be/9aTRnV6g0eQ?si=wYg19PCQeVP8XZRi)
