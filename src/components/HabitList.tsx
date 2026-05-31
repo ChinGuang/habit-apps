@@ -1,27 +1,21 @@
 
-import { eachDayOfInterval, endOfWeek, format, isFuture, isSameDay, startOfWeek, type WeekOptions } from 'date-fns';
+import { format, isFuture, isSameDay } from 'date-fns';
 import { type Habit } from './../../models/habit';
 import { Button } from './Button';
 import { useHabits } from '../context/useHabits';
 
-function HabitList() {
+function HabitList({ visibleDates }: { visibleDates: Date[] }) {
     const { habits } = useHabits();
     if (habits.length === 0) {
         return <p className='text-center text-zinc-500 py-12'>No habits yet. Add one above to get started!</p>
     }
     return <div className="flex flex-col gap-3">{
-        habits.map((habit) => (<HabitItem key={habit.id} habit={habit} />))
+        habits.map((habit) => (<HabitItem key={habit.id} habit={habit} visibleDates={visibleDates} />))
     }</div>
 }
 
-function HabitItem({ habit }: { habit: Habit }) {
+function HabitItem({ habit, visibleDates }: { habit: Habit, visibleDates: Date[] }) {
     const { deleteHabit, toggleHabit } = useHabits();
-    const today = new Date();
-    const weekOption: WeekOptions = { weekStartsOn: 1 };
-    const visibleDates = eachDayOfInterval({
-        start: startOfWeek(today, weekOption),
-        end: endOfWeek(today, weekOption),
-    });
     const streak = getStreak(habit.completions);
     return (<div className="rounded-xl bg-zinc-800 p-4 flex flex-col gap-3">
         <div className="flex items-center justify-between">
